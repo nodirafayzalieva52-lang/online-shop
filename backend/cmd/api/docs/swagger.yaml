@@ -1,0 +1,949 @@
+basePath: /
+definitions:
+  shop_internal_delivery_http_dto.APIError:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.CreateCategoryRequest:
+    properties:
+      name:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.CreateOrderRequest:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.OrderItemRequest'
+        type: array
+      store_id:
+        type: integer
+    type: object
+  shop_internal_delivery_http_dto.CreateProductRequest:
+    properties:
+      category_id:
+        type: integer
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      stock:
+        type: integer
+      store_id:
+        type: integer
+    type: object
+  shop_internal_delivery_http_dto.CreateStoreRequest:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/shop_internal_delivery_http_dto.APIError'
+    type: object
+  shop_internal_delivery_http_dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.LoginResponse:
+    properties:
+      token:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.OrderItemRequest:
+    properties:
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      store_id:
+        type: integer
+    type: object
+  shop_internal_delivery_http_dto.RegisterRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.UpdateCategoryRequest:
+    properties:
+      name:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.UpdateOrderStatusRequest:
+    properties:
+      status:
+        $ref: '#/definitions/shop_internal_domain.OrderStatus'
+    type: object
+  shop_internal_delivery_http_dto.UpdateProductRequest:
+    properties:
+      category_id:
+        type: integer
+      description:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      stock:
+        type: integer
+    type: object
+  shop_internal_delivery_http_dto.UpdateStoreRequest:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  shop_internal_delivery_http_dto.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      role:
+        $ref: '#/definitions/shop_internal_domain.Role'
+      updated_at:
+        type: string
+    type: object
+  shop_internal_domain.Category:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  shop_internal_domain.Order:
+    properties:
+      created_at:
+        type: string
+      customer_id:
+        type: integer
+      id:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/shop_internal_domain.OrderItem'
+        type: array
+      status:
+        $ref: '#/definitions/shop_internal_domain.OrderStatus'
+      store_id:
+        type: integer
+      total_price:
+        type: number
+    type: object
+  shop_internal_domain.OrderItem:
+    properties:
+      id:
+        type: integer
+      order_id:
+        type: integer
+      price:
+        type: number
+      product:
+        $ref: '#/definitions/shop_internal_domain.Product'
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      store_id:
+        type: integer
+    type: object
+  shop_internal_domain.OrderStatus:
+    enum:
+    - pending
+    - paid
+    - cancelled
+    type: string
+    x-enum-varnames:
+    - OrderStatusPending
+    - OrderStatusPaid
+    - OrderStatusCancelled
+  shop_internal_domain.Product:
+    properties:
+      category_id:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        type: number
+      stock:
+        type: integer
+      store_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  shop_internal_domain.Role:
+    enum:
+    - customer
+    - seller
+    - admin
+    type: string
+    x-enum-varnames:
+    - RoleCustomer
+    - RoleSeller
+    - RoleAdmin
+host: localhost:8080
+info:
+  contact: {}
+  description: API сервис интернет-магазина
+  title: Online Shop API
+  version: "1.0"
+paths:
+  /categories:
+    get:
+      description: Get All Categories
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/shop_internal_domain.Category'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get All
+      tags:
+      - Category
+    post:
+      consumes:
+      - application/json
+      description: Create Category
+      parameters:
+      - description: Category Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.CreateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Category'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create Category
+      tags:
+      - Category
+  /categories/{id}:
+    delete:
+      description: Delete category by ID
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Category
+      tags:
+      - Category
+    get:
+      description: Get category by ID
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Category'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Category
+      tags:
+      - Category
+    patch:
+      consumes:
+      - application/json
+      description: Update Category details
+      parameters:
+      - description: Category ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Category Update Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Category'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Category
+      tags:
+      - Category
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user with credentials and return JWT token
+      parameters:
+      - description: User Login Credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.LoginResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      summary: Authenticate user
+      tags:
+      - Auth
+  /orders:
+    get:
+      description: Get all orders for a specific user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/shop_internal_domain.Order'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get User Orders
+      tags:
+      - Order
+    post:
+      consumes:
+      - application/json
+      description: Create Order
+      parameters:
+      - description: Order Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.CreateOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Order'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create Order
+      tags:
+      - Order
+  /orders/{id}:
+    get:
+      description: Get order by ID
+      parameters:
+      - description: Order ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Order'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Order
+      tags:
+      - Order
+  /orders/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      description: Update order status
+      parameters:
+      - description: Order ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Order Status Update Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateOrderStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Order'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Order Status
+      tags:
+      - Order
+  /products:
+    get:
+      description: Get all products with pagination
+      parameters:
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/shop_internal_domain.Product'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      summary: Get All Products
+      tags:
+      - Product
+    post:
+      consumes:
+      - application/json
+      description: Create Product
+      parameters:
+      - description: Product Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create Product
+      tags:
+      - Product
+  /products/{id}:
+    delete:
+      description: Delete product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Product
+      tags:
+      - Product
+    get:
+      description: Get product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get Product
+      tags:
+      - Product
+    patch:
+      consumes:
+      - application/json
+      description: Update product details
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Product Update Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_domain.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Product
+      tags:
+      - Product
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account with email and password
+      parameters:
+      - description: User Registration Info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.UserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - Auth
+  /stores:
+    post:
+      consumes:
+      - application/json
+      description: Create Store
+      parameters:
+      - description: Store Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.CreateStoreRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Create
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create Store
+      tags:
+      - Store
+  /stores/{id}:
+    delete:
+      description: Delete store by ID
+      parameters:
+      - description: Store ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete Store
+      tags:
+      - Store
+    get:
+      description: Get store by ID
+      parameters:
+      - description: Store ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      summary: Get Store
+      tags:
+      - Store
+    patch:
+      consumes:
+      - application/json
+      description: Update Store details
+      parameters:
+      - description: Store ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Store Update Data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateStoreRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Create
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update Store
+      tags:
+      - Store
+  /stores/{store_id}/products:
+    get:
+      description: Get all products belonging to a specific store
+      parameters:
+      - description: Store ID
+        in: path
+        name: store_id
+        required: true
+        type: integer
+      - description: Limit
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/shop_internal_domain.Product'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      summary: Get Products By Store
+      tags:
+      - Product
+  /stores/seller:
+    get:
+      description: Get store details by seller ID path parameter or from authenticated
+        user context
+      parameters:
+      - description: Seller ID (optional if authenticated)
+        in: query
+        name: seller_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get store by seller ID
+      tags:
+      - Store
+  /user/me:
+    patch:
+      consumes:
+      - application/json
+      description: Update email or password of the currently authenticated user
+      parameters:
+      - description: User Update Details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.UpdateUserRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update current user profile
+      tags:
+      - Users
+  /users/me:
+    get:
+      description: Get profile details of the currently authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.UserResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shop_internal_delivery_http_dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get current user profile
+      tags:
+      - Users
+swagger: "2.0"

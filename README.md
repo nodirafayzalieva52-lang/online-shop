@@ -62,36 +62,40 @@
 
 ```text
 .
-├── cmd/
-│   └── api/
-│       └── main.go               # Точка входа в приложение
-├── internal/
-│   ├── config/                   # Загрузка и валидация конфигурации
-│   ├── delivery/
-│   │   └── http/
-│   │       ├── dto/              # DTO модели запросов и ответов
-│   │       ├── handler/          # HTTP хендлеры
-│   │       ├── middleware/       # JWT Auth, RequireRole, RequestLogger, CORS
-│   │       └── router/           # Конфигурация роутов и HTTP сервера
-│   ├── domain/                   # Доменные модели
-│   ├── repository/
-│   │   ├── postgres/             # Реализация репозиториев для PostgreSQL
-│   │   └── repository.go         # Интерфейсы репозиториев
-│   └── service/                  # Бизнес-логика и сценарии использования
-├── migrations/                   # SQL скрипты миграций golang-migrate
-│   ├── 000001_init.up.sql
-│   ├── 000001_init.down.sql
-│   ├── 000002_add_indexes.up.sql
-│   └── 000002_add_indexes.down.sql
-├── pkg/
-│   ├── errors/                   # Доменные ошибки приложения
-│   ├── hash/                     # Хеширование паролей (bcrypt)
-│   ├── jwt/                      # Генерация и валидация JWT токенов
-│   └── logger/                   # Настройка Zap логгера
-├── config.env.example            # Пример файла конфигурации
-├── docker-compose.yml            # Docker Compose манифест
-├── Dockerfile                    # Оптимизированный multi-stage Dockerfile
-├── Makefile                      # Скрипты сборки, запуска и миграций
+├── backend/                      # Серверная часть (Go Clean Architecture)
+│   ├── cmd/
+│   │   └── api/
+│   │       └── main.go           # Точка входа в приложение
+│   ├── internal/
+│   │   ├── config/               # Загрузка и валидация конфигурации
+│   │   ├── delivery/
+│   │   │   └── http/
+│   │   │       ├── dto/          # DTO модели запросов и ответов
+│   │   │       ├── handler/      # HTTP хендлеры
+│   │   │       ├── middleware/   # JWT Auth, RequireRole, RequestLogger, CORS
+│   │   │       └── router/       # Конфигурация роутов и HTTP сервера
+│   │   ├── domain/               # Доменные модели
+│   │   ├── repository/
+│   │   │   ├── postgres/         # Реализация репозиториев для PostgreSQL
+│   │   │   └── repository.go     # Интерфейсы репозиториев
+│   │   └── service/              # Бизнес-логика и сценарии использования
+│   ├── migrations/               # SQL скрипты миграций golang-migrate
+│   │   ├── 000001_init.up.sql
+│   │   ├── 000001_init.down.sql
+│   │   ├── 000002_add_indexes.up.sql
+│   │   └── 000002_add_indexes.down.sql
+│   ├── pkg/
+│   │   ├── errors/               # Доменные ошибки приложения
+│   │   ├── hash/                 # Хеширование паролей (bcrypt)
+│   │   ├── jwt/                  # Генерация и валидация JWT токенов
+│   │   └── logger/               # Настройка Zap логгера
+│   ├── config.env.example        # Пример файла конфигурации
+│   ├── Dockerfile                # Multi-stage Dockerfile
+│   └── Makefile                  # Скрипты сборки, тестов и миграций
+├── frontend/                     # Клиентская часть (UI)
+│   └── README.md
+├── docker-compose.yml            # Корневой Docker Compose манифест
+├── Makefile                      # Корневой Makefile для запуска
 └── README.md                     # Документация проекта
 ```
 
@@ -119,13 +123,16 @@ make docker-down
 **Требования**: Установленный Go 1.22+ и запущенный PostgreSQL.
 
 ```bash
-# 1. Скопировать пример конфигурации
+# 1. Перейти в папку бэкенда
+cd backend
+
+# 2. Скопировать пример конфигурации
 cp config.env.example config.env
 
-# 2. Применить миграции базы данных
+# 3. Применить миграции базы данных
 make migrate-up DB_URL="postgres://postgres:postgres_password@localhost:5432/shop_db?sslmode=disable"
 
-# 3. Запустить приложение
+# 4. Запустить приложение
 make run
 ```
 

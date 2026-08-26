@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXO.Shop — Маркетплейс товаров в рассрочку и за наличные</title>
+  <meta name="description" content="NEXO.Shop — современный маркетплейс электроники, смартфонов, одежды и продуктов в рассрочку 0-0-12 с быстрой доставкой." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            },
+            lavender: {
+              50: '#faf8ff',
+              100: '#f5f0ff',
+              200: '#ece2fe',
+              300: '#ddcbfe',
+              400: '#c6a8fd',
+              500: '#ad80fa',
+              600: '#8f4df0',
+              700: '#7931d8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col antialiased selection:bg-violet-600 selection:text-white">
+
+  <!-- Backend Offline Warning Banner -->
+  <div id="backend-status-banner" class="hidden bg-amber-500 text-slate-900 px-4 py-2.5 text-xs font-bold text-center border-b border-amber-600 shadow-sm flex items-center justify-center gap-2">
+    <i data-lucide="alert-triangle" class="w-4 h-4 text-slate-900 shrink-0"></i>
+    <span>Сервер бэкенда (порт 8080) пока не запущен. Для полной функциональности запустите: <code class="bg-amber-600/30 px-1.5 py-0.5 rounded text-[11px]">make run-backend</code> или <code class="bg-amber-600/30 px-1.5 py-0.5 rounded text-[11px]">make docker-up</code></span>
+  </div>
+
+  <!-- Header Mount Point -->
+  <div id="header-container"></div>
+
+  <!-- Main View Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- 1. Catalog View (Default) -->
+    <div id="main-catalog-view"></div>
+
+    <!-- 2. Seller Dashboard View -->
+    <div id="seller-dashboard-view" class="hidden"></div>
+
+    <!-- 3. Customer Orders View -->
+    <div id="orders-view" class="hidden"></div>
+  </main>
+
+  <!-- Footer (NEXO.Shop Style) -->
+  <footer class="bg-white border-t border-slate-200/80 mt-16 text-slate-600 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-700 to-purple-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-violet-600/30">
+              N
+            </div>
+            <span class="text-base font-extrabold text-slate-900">
+              NEXO<span class="text-violet-600">.Shop</span>
+            </span>
+          </div>
+          <p class="text-slate-500 leading-relaxed text-[11px] mb-4">
+            Маркетплейс выгодных покупок и честной рассрочки без скрытых комиссий.
+          </p>
+          <div class="flex items-center gap-2 text-slate-400">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-violet-50 hover:text-violet-600 cursor-pointer transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-violet-50 hover:text-violet-600 cursor-pointer transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-violet-50 hover:text-violet-600 cursor-pointer transition-colors">
+              <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Покупателям</h5>
+          <ul class="space-y-2 text-slate-500">
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Как сделать заказ</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Рассрочка 0-0-12</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Доставка и оплата</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Возврат товара</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Продавцам</h5>
+          <ul class="space-y-2 text-slate-500">
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Открыть магазин</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Личный кабинет продавца</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Правила платформы</a></li>
+            <li><a href="#" class="hover:text-violet-600 transition-colors">Партнерская программа</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Контакты & Помощь</h5>
+          <p class="text-slate-500 text-[11px] mb-2">Единый контакт-центр:</p>
+          <p class="font-extrabold text-sm text-slate-900 mb-1">+992 (48) 888-08-08</p>
+          <p class="text-slate-400 text-[10px] mb-4">Ежедневно с 08:00 до 22:00</p>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-50 text-violet-700 text-[11px] font-bold border border-violet-200/50">
+            <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
+            Сервер готов к работе
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <p>© 2026 NEXO.Shop. Все права защищены. Построено на Go Clean Architecture & Modern Frontend.</p>
+        <p class="flex items-center gap-1">
+          Разработано с заботой о пользователях
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Mount Points -->
+  <div id="cart-drawer-container"></div>
+  <div id="wishlist-drawer-container"></div>
+  <div id="auth-modal-container"></div>
+  <div id="product-modals-container"></div>
+  <div id="store-modal-container"></div>
+  <div id="product-details-modal-container"></div>
+
+  <!-- Floating Toast Notifications Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <!-- Application Entry Script -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
